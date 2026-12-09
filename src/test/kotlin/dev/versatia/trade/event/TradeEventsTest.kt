@@ -43,5 +43,6 @@ class TradeEventsTest {
         for (cause in TradeCancelledEvent.Cause.entries) assertTrue(messages.isString("trade.ended.${cause.configName}"), cause.name)
         assertTrue(messages.isString("deny.unavailable"))
         assertTrue(messages.isString("trade.item-denied"))
+        assertTrue(messages.isString("trade.exchange-denied"))
     }
 }

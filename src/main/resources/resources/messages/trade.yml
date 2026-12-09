@@ -97,6 +97,8 @@ trade:
   shortfall: "<warning>Your offer changed: {count} of {item} are no longer in your inventory."
   refused: "<negative>The exchange did not happen. {reason}"
   economy-failed: "<negative>The economy refused a payment; nothing was exchanged."
+  # Another plugin stopped the exchange without saying why
+  exchange-denied: "<negative>Another plugin stopped the exchange."
   # Another plugin keeps the item out of trades without saying why
   item-denied: "<negative>{item} cannot be traded."
   ended:

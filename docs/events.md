@@ -8,6 +8,7 @@ fired after it is named in the past and only informs.
 |---|---|---|
 | [`TradeStartEvent`](#tradestartevent) | before a trade opens | deny it, with a reason both players read |
 | [`TradeItemOfferEvent`](#tradeitemofferevent) | a player clicks an item to offer it | deny it, with a reason the player reads |
+| [`TradeExchangeEvent`](#tradeexchangeevent) | the countdown ran out and the exchange is planned, before anything moves | deny it, with a reason both players read |
 | [`TradeItemRenderEvent`](#tradeitemrenderevent) | a window shows an item the partner offers | change the copy the viewer sees |
 | [`TradeCompletedEvent`](#tradecompletedevent) | after an exchange | read what changed hands |
 | [`TradeCancelledEvent`](#tradecancelledevent) | after a trade ended without an exchange | read why (`cause`) |
@@ -87,6 +88,17 @@ stay as they are. A listener must be cheap, since every redraw fires it for ever
 | `viewer` | the player looking at the window |
 | `owner` | the partner, who offers the item |
 | `item` | the copy shown, writable |
+
+## TradeExchangeEvent
+
+When the countdown ended, everything was checked again and the exchange is planned, before money or items move: such as to
+keep slots a server reserves free of items, or to stop an exchange a rule of the server forbids. A denial ends only this
+attempt: the acceptances go, both players read the reason, and the trade goes on.
+
+| Property | |
+|---|---|
+| `first`, `second` | the player who asked, the player who accepted |
+| `firstStorage`, `secondStorage` | copies of the 36 slots of each player's storage as the exchange would leave it, the hotbar first, empty slots null |
 
 ## TradeCompletedEvent
 

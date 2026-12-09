@@ -288,6 +288,7 @@ internal class TradeSessions(
             is Refusal.NoMoney -> TradeStatus.NoMoney(reason.side)
             Refusal.NoEconomy -> TradeStatus.NoEconomy
             Refusal.EconomyFailed -> return texts.get("trade.economy-failed")
+            is Refusal.Denied -> return reason.reason ?: texts.get("trade.exchange-denied")
         }
         return texts.status(status, trade.sideOf(player), trade.partnerOf(player), null)
     }

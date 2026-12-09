@@ -1,6 +1,7 @@
 package dev.versatia.trade.exchange
 
 import dev.versatia.di.LocalBean
+import dev.versatia.trade.event.TradeExchangeEvent
 import dev.versatia.trade.money.Funds
 import dev.versatia.trade.offer.ItemMatcher
 import dev.versatia.trade.offer.Offer
@@ -8,6 +9,7 @@ import dev.versatia.trade.offer.Side
 import java.math.BigDecimal
 import java.util.logging.Level
 import java.util.logging.Logger
+import net.kyori.adventure.text.Component
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 
@@ -36,6 +38,9 @@ internal sealed interface Refusal {
 
     /** The economy refused a step midway; the steps before it were undone. */
     data object EconomyFailed : Refusal
+
+    /** A plugin denied the exchange with a [TradeExchangeEvent], giving [reason] or none. */
+    class Denied(val reason: Component?) : Refusal
 }
 
 /**
@@ -52,6 +57,8 @@ internal class Exchange(private val logger: Logger) {
             is ExchangePlan.NoRoom -> return ExchangeOutcome.Refused(Refusal.NoRoom(planned.side, planned.items))
             is ExchangePlan.Ready -> planned
         }
+        val planned = TradeExchangeEvent(first, second, plan.first.map { it?.clone() }, plan.second.map { it?.clone() })
+        if (!planned.callEvent()) return ExchangeOutcome.Refused(Refusal.Denied(planned.reason))
         val firstMoney = firstOffer.money
         val secondMoney = secondOffer.money
         if (firstMoney.signum() > 0 || secondMoney.signum() > 0) {

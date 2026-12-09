@@ -1,6 +1,7 @@
 package dev.versatia.trade.exchange
 
 import dev.versatia.trade.ServerTest
+import dev.versatia.trade.event.TradeExchangeEvent
 import dev.versatia.trade.money.Funds
 import dev.versatia.trade.offer.Offer
 import dev.versatia.trade.offer.count
@@ -15,8 +16,12 @@ import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import org.bukkit.Material
+import net.kyori.adventure.text.Component
 import org.bukkit.entity.Player
+import org.bukkit.event.EventHandler
+import org.bukkit.event.Listener
 import org.bukkit.inventory.ItemStack
+import org.mockbukkit.mockbukkit.MockBukkit
 import org.mockbukkit.mockbukkit.entity.PlayerMock
 
 class ExchangeTest : ServerTest() {
@@ -218,5 +223,37 @@ class ExchangeTest : ServerTest() {
         }
 
         override fun format(amount: BigDecimal): String = amount.toPlainString()
+    }
+
+    private fun listen(on: (TradeExchangeEvent) -> Unit) = server.pluginManager.registerEvents(
+        object : Listener {
+            @EventHandler
+            fun onExchange(event: TradeExchangeEvent) = on(event)
+        },
+        MockBukkit.createMockPlugin(),
+    )
+
+    @Test
+    fun `the event shows the storage each side would be left with`() {
+        alice.put(0, Material.DIAMOND, 5)
+        alice.offerFrom(aliceOffer, 0, 5)
+        var bobStorage: List<ItemStack?> = emptyList()
+        listen { bobStorage = it.secondStorage }
+        assertIs<ExchangeOutcome.Done>(run())
+        assertEquals(5, bobStorage.filterNotNull().filter { it.type == Material.DIAMOND }.sumOf { it.amount })
+        assertEquals(36, bobStorage.size)
+    }
+
+    @Test
+    fun `a plugin denying the planned exchange stops it with its reason and nothing moves`() {
+        alice.put(0, Material.DIAMOND, 5)
+        alice.offerFrom(aliceOffer, 0, 5)
+        val reason = Component.text("Reserved slots")
+        listen { it.deny(reason) }
+        val before = snapshot(alice)
+        val refused = assertIs<ExchangeOutcome.Refused>(run())
+        assertEquals(reason, assertIs<Refusal.Denied>(refused.reason).reason)
+        assertEquals(before, snapshot(alice))
+        assertEquals(0, bob.count(Material.DIAMOND))
     }
 }

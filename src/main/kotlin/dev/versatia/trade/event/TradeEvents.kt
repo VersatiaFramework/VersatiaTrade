@@ -84,6 +84,28 @@ class TradeItemRenderEvent(val viewer: Player, val owner: Player, var item: Item
 }
 
 /**
+ * When the countdown of a trade between [first], who asked, and [second] ran out and the exchange is planned, before anything
+ * moves: [firstStorage] and [secondStorage] are copies of the 36 slots of each player's storage as the exchange would leave
+ * it (the hotbar first, empty slots null), so that a plugin reserving slots can see whether the items fit elsewhere. Both
+ * players read the reason of a denial; the trade goes on, with the acceptances taken back.
+ */
+class TradeExchangeEvent(
+    val first: Player,
+    val second: Player,
+    val firstStorage: List<ItemStack?>,
+    val secondStorage: List<ItemStack?>,
+) : DeniableTradeEvent() {
+    override fun getHandlers() = handlerList
+
+    companion object {
+        private val handlerList = HandlerList()
+
+        @JvmStatic
+        fun getHandlerList() = handlerList
+    }
+}
+
+/**
  * After the exchange of a trade between [first], who asked, and [second], once both players' data
  * are saved: [firstGave] and [secondGave] are copies of the stacks that changed hands, [firstMoney]
  * and [secondMoney] the money, zero when none.
