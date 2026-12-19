@@ -92,6 +92,31 @@ window:
     short-self: "<negative>Your offer names items you no longer have."
     short-partner: "<negative>{partner}'s offer names items they no longer have."
 
+shop:
+  no-shop: "<negative>There is no shop {shop}."
+  no-permission: "<negative>You cannot trade with shops."
+  no-economy: "<negative>This shop needs an economy, and there is none now."
+  bought: "<positive>Bought {item} for {money}."
+  sold: "<positive>Sold {item} for {money}."
+  no-money: "<negative>You cannot afford {item} for {money}."
+  no-room: "<negative>You need room for {item}."
+  short: "<negative>{item} is no longer in your inventory."
+  denied: "<negative>You cannot do that here."
+  economy-failed: "<negative>The economy refused a payment; nothing was traded."
+  none: "<negative>There are no shops yet."
+  list: "<neutral>Shops: {shops}."
+  stock:
+    lore:
+      - "<label>Price:</label> {money}"
+      - "<hint>Left click: buy the stack. Right click: buy one."
+  sell:
+    lore:
+      - "<label>Sells for:</label> {money}"
+      - "<hint>Left click: sell the stack. Right click: sell one."
+  balance:
+    title: "<neutral>Shops need money"
+    name: "<neutral>Balance: {money}"
+
 trade:
   completed: "<positive>Trade with {partner} completed."
   shortfall: "<warning>Your offer changed: {count} of {item} are no longer in your inventory."

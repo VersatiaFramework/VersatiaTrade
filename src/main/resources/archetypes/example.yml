@@ -1,0 +1,27 @@
+# Bundled example; copied to the plugin's data folder on the first start. One file may
+# feed both what shops sell and what they buy back; every shop edits what it pulled in shops.yml.
+# See docs/shop.md.
+items:
+  iron-sword:
+    material: "minecraft:iron_sword"
+    buy: 100
+    sell: 40
+  wooden-sword:
+    material: "minecraft:wooden_sword"
+    buy: 10
+    sell: 4
+  diamond:
+    material: "minecraft:diamond"
+    amount: 1
+    name: "<aqua>Shiny diamond"
+    lore:
+      - "<gray>Buys a lot at the blacksmith."
+    buy: 50
+  sharp-sword:
+    material: "minecraft:diamond_sword"
+    amount: 1
+    name: "<red>Sharp sword"
+    enchantments:
+      minecraft:sharpness: 3
+    buy: 500
+    sell: 200

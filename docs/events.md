@@ -12,6 +12,8 @@ fired after it is named in the past and only informs.
 | [`TradeItemRenderEvent`](#tradeitemrenderevent) | a window shows an item the partner offers | change the copy the viewer sees |
 | [`TradeCompletedEvent`](#tradecompletedevent) | after an exchange | read what changed hands |
 | [`TradeCancelledEvent`](#tradecancelledevent) | after a trade ended without an exchange | read why (`cause`) |
+| [`ShopOpenEvent`](#shopopenevent) | before a shop opens | deny it, with a reason the player reads |
+| [`ShopTransactionEvent`](#shoptransactionevent) | before a shop purchase or sale moves anything | deny it, with a reason the player reads |
 
 A trade that opened ends with exactly one `TradeCompletedEvent` or `TradeCancelledEvent`. With
 VersatiaInteractions on the server, the request that opens a trade fires that plugin's events too
@@ -126,3 +128,29 @@ After a trade ended without an exchange, for `cause`:
 
 An exchange that cannot happen when the countdown ends (an item gone, no room, no money) does not
 end the trade: the acceptances go, the players are told why, and the trade goes on.
+
+## ShopOpenEvent
+
+Before a shop opens for `player`, once VersatiaTrade's own checks passed (permission, not trading
+already, the shop exists, an economy is on the server). Denied, the shop does not open and the
+player reads the reason.
+
+| Property | |
+|---|---|
+| `player` | the player opening the shop |
+| `shop` | the shop, with its offer and buyback |
+
+## ShopTransactionEvent
+
+Before `player` buys (`purchase`) or sells to `shop`, before money or items move. `item` is a
+copy of the stack as it shows in the window; `count` how many the click asks for, the stack or
+one; `price` what they cost together. Denied, nothing moves and the player reads the reason.
+
+| Property | |
+|---|---|
+| `player` | the player trading |
+| `shop` | the shop |
+| `item` | a copy of the stack shown, one of the kind clicked; changing it changes nothing |
+| `count` | how many the click asks for |
+| `price` | what they cost together |
+| `purchase` | true when the player buys, false when they sell |
