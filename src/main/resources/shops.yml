@@ -1,0 +1,14 @@
+# Bundled example; copied to the plugin's data folder on the first start. Edit the copy
+# there and run /versatia reload trade. See docs/shop.md.
+shops:
+  blacksmith:
+    title: "Blacksmith"
+    # Archetypes of archetypes/*.yml this shop sells...
+    offer: [example]
+    # ...and buys back (only entries with a sell price; a shop's overrides may add or change them).
+    buyback: [example]
+    # This shop's edits of what it pulled: drop items, change their prices.
+    overrides:
+      example:
+        wooden-sword: { drop: true }
+        iron-sword: { sell: 45 }

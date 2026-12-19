@@ -32,7 +32,7 @@ class SoftDependenciesTest {
 
     @Test
     fun `without VersatiaInteractions requests go by chat, and nobody is told of engagements`() {
-        for (name in listOf("ChatTradeRequests", "SilentEngagementNotifier", "TradeSessions", "TradeWindows"))
+        for (name in listOf("ChatTradeRequests", "SilentEngagementNotifier", "TradeSessions", "TradeWindows", "Shops", "ShopSessions", "ShopWindows"))
             assertEquals(emptySet(), conditionsOf(name), name)
     }
 
@@ -41,5 +41,6 @@ class SoftDependenciesTest {
         assertEquals(setOf("Vault"), conditionsOf("VaultMoney"))
         assertEquals(emptySet(), conditionsOf("NoMoney"))
         assertEquals(setOf("CommandAPI"), conditionsOf("TradeCommand"))
+        assertEquals(setOf("CommandAPI"), conditionsOf("ShopCommand"))
     }
 }

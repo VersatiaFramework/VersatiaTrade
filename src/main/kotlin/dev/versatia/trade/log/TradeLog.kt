@@ -6,6 +6,7 @@ import dev.versatia.lifecycle.AutoInvoke
 import dev.versatia.trade.TradePlugin
 import dev.versatia.trade.config.TradeSettings
 import dev.versatia.trade.exchange.ExchangeOutcome
+import dev.versatia.trade.shop.Shop
 import io.papermc.paper.datacomponent.DataComponentTypes
 import java.io.IOException
 import java.math.BigDecimal
@@ -35,7 +36,27 @@ internal class TradeLog(private val plugin: TradePlugin, private val settings: T
     fun record(first: Player, second: Player, done: ExchangeOutcome.Done) {
         if (!settings.log) return
         val line = "${OffsetDateTime.now().truncatedTo(ChronoUnit.SECONDS)} ${side(first, done.firstGave, done.firstMoney)} | ${side(second, done.secondGave, done.secondMoney)}\n"
-        val file = plugin.dataFolder.toPath().resolve("logs").resolve("trades-${LocalDate.now()}.log")
+        write("trades-${LocalDate.now()}.log", line)
+    }
+
+    @AutoInvoke(Phase.PLUGIN_STOP)
+    fun stop() {
+        val executor = writer ?: return
+        writer = null
+        executor.shutdown()
+        if (!executor.awaitTermination(5, TimeUnit.SECONDS)) logger.warning("The trade log did not finish writing within 5 seconds")
+    }
+
+    /** Every bought or sold stack of a shop, as `Alice (uuid) bought [2 × minecraft:diamond] for 100 at blacksmith`. */
+    fun recordShop(player: Player, shop: Shop, item: ItemStack, money: BigDecimal, bought: Boolean) {
+        if (!settings.log) return
+        val verb = if (bought) "bought" else "sold"
+        val line = "${OffsetDateTime.now().truncatedTo(ChronoUnit.SECONDS)} ${player.name} (${player.uniqueId}) $verb [${describe(item)}] for ${money.toPlainString()} at ${shop.id}\n"
+        write("shops-${LocalDate.now()}.log", line)
+    }
+
+    private fun write(name: String, line: String) {
+        val file = plugin.dataFolder.toPath().resolve("logs").resolve(name)
         val executor = writer ?: Executors.newSingleThreadExecutor { Thread(it, "VersatiaTrade log") }.also { writer = it }
         executor.execute {
             try {
@@ -45,14 +66,6 @@ internal class TradeLog(private val plugin: TradePlugin, private val settings: T
                 logger.log(Level.WARNING, "Could not write the trade log $file: $line", e)
             }
         }
-    }
-
-    @AutoInvoke(Phase.PLUGIN_STOP)
-    fun stop() {
-        val executor = writer ?: return
-        writer = null
-        executor.shutdown()
-        if (!executor.awaitTermination(5, TimeUnit.SECONDS)) logger.warning("The trade log did not finish writing within 5 seconds")
     }
 
     /** `Alice (uuid) gave [3 × minecraft:diamond, 1 × minecraft:iron_sword "Fang"] and 100`. */

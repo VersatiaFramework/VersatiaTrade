@@ -4,7 +4,7 @@ main: dev.versatia.trade.TradePlugin
 api-version: '26.3'
 author: Versatia
 website: https://versatia.dev/
-description: A secure two-player trade window for items and money.
+description: A secure two-player trade window for items and money, and shops that buy and sell for money.
 # Kotlin and kotlinx.coroutines classes come from VersatiaCore's class loader; do not list kotlin-stdlib or kotlinx-coroutines here
 depend:
   - VersatiaCore
@@ -23,4 +23,10 @@ permissions:
     default: true
   versatia.trade.command.trade:
     description: Sends and answers trade requests with /trade.
+    default: true
+  versatia.trade.shop:
+    description: Buys from and sells to shops with /shop.
+    default: true
+  versatia.trade.command.shop:
+    description: Opens shops with /shop.
     default: true

@@ -22,6 +22,13 @@ How a trade stays safe: [docs/trade.md](docs/trade.md).
 | `versatia.trade.use` | everyone | trade; both players need it |
 | `versatia.trade.money` | everyone | offer money |
 | `versatia.trade.command.trade` | everyone | use `/trade` |
+| `versatia.trade.shop` | everyone | buy from and sell to shops |
+| `versatia.trade.command.shop` | everyone | use `/shop` |
+
+`/shop` lists the NPC shops and `/shop <id>` opens one as a chest window: the upper part shows
+the stock with prices, the lower part the player's inventory with what the shop buys back; a
+click moves a stack (left) or one item (right), and only when the buyer can pay. Stock and
+prices come from `archetypes/*.yml` and `shops.yml`: [docs/shop.md](docs/shop.md).
 
 There is no game mode rule: to keep creative items out of trades, deny `versatia.trade.use` in
 creative mode (LuckPerms: `/lp group default permission set versatia.trade.use false gamemode=creative`).
@@ -34,13 +41,14 @@ creative mode (LuckPerms: `/lp group default permission set versatia.trade.use f
   `/trade <player>` sends a request answered from the chat.
 - Optional: Vault ([VaultUnlocked](https://modrinth.com/plugin/vaultunlocked) or the original) and an
   economy plugin, for money in trades; without them trades are items only.
-- Optional: [CommandAPI](https://commandapi.dev/), for `/trade`.
+- Optional: [CommandAPI](https://commandapi.dev/), for `/trade` and `/shop`.
 
 ## Events
 
 Other plugins deny a trade or an offered item (`TradeStartEvent`, `TradeItemOfferEvent`), change how
-offered items look to the partner (`TradeItemRenderEvent`) and follow how a trade ends
-(`TradeCompletedEvent`, `TradeCancelledEvent`): every event, with its properties, in
+offered items look to the partner (`TradeItemRenderEvent`), follow how a trade ends
+(`TradeCompletedEvent`, `TradeCancelledEvent`), and deny a shop opening or transaction
+(`ShopOpenEvent`, `ShopTransactionEvent`): every event, with its properties, in
 [docs/events.md](docs/events.md).
 
 ## Building
