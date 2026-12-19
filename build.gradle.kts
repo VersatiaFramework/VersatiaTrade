@@ -34,6 +34,8 @@ dependencies {
     // Soft dependencies on the server: VersatiaInteractions adds the menu button, VaultUnlocked (or Vault) the money
     compileOnly("dev.versatia:VersatiaInteractions:${providers.gradleProperty("versatiaInteractionsVersion").get()}")
     compileOnly(libs.vaultunlocked.api)
+    // MaRPG-Quests fires the dialogue hooks shops open from (`./gradlew publishToMavenLocal` in MaRPG-Quests)
+    compileOnly("net.marpg:MaRPG-Quests:0.0.1")
 
     testImplementation(kotlin("test"))
     testImplementation(libs.versatia.api)

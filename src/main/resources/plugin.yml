@@ -14,6 +14,7 @@ softdepend:
   - VersatiaInteractions
   - Vault
   - CommandAPI
+  - MaRPG-Quests
 permissions:
   versatia.trade.use:
     description: Trades with other players; both players need it, and losing it during a trade ends the trade.

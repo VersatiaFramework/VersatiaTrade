@@ -55,8 +55,7 @@ shops:
 ## Command and permissions
 
 `/shop` lists the shops; `/shop <id>` opens one (permission `versatia.trade.command.shop`, and
-`versatia.trade.shop` to trade with shops). NPC plugins open a shop by running `/shop <id>` for
-the player, such as on a Citizens click. The shop window needs no other plugin; money moves
+`versatia.trade.shop` to trade with shops). NPCs open shops two ways: MaRPG-Quests dialogues use the `open-trade-shop` hook (`on-select` with `data: {shop: <id>}`, like the engine's old `open-shop`), and anything else runs `/shop <id>` for the player, such as on a Citizens click. The shop window needs no other plugin; money moves
 through Vault, so without an economy shops refuse with `shop.no-economy`.
 
 ## Events and logging

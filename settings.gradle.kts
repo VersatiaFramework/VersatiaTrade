@@ -11,7 +11,7 @@ dependencyResolutionManagement {
     repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
     repositories {
         // The Versatia artifacts, VersatiaInteractions included, are consumed from the local Maven repository (`./gradlew publishToMavenLocal` in each checkout)
-        mavenLocal { content { includeGroup("dev.versatia") } }
+        mavenLocal { content { includeGroup("dev.versatia"); includeGroup("net.marpg") } }
         mavenCentral()
         // Needed to resolve the Paper API that VersatiaAPI exports
         maven("https://repo.papermc.io/repository/maven-public/")

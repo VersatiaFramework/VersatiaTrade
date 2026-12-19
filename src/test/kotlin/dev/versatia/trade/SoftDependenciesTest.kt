@@ -42,5 +42,6 @@ class SoftDependenciesTest {
         assertEquals(emptySet(), conditionsOf("NoMoney"))
         assertEquals(setOf("CommandAPI"), conditionsOf("TradeCommand"))
         assertEquals(setOf("CommandAPI"), conditionsOf("ShopCommand"))
+        assertEquals(setOf("MaRPG-Quests"), conditionsOf("TradeShopHooks"))
     }
 }
